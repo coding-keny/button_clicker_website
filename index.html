@@ -29,14 +29,20 @@ also if you have time can you add a achevments page where you can earn achivment
             font-size: 16px;
             cursor: pointer;
             margin-right: 90px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            box-shadow:0 4px 8px rgba(0,0,0,0.3);
+            border: 2px solid black;
+            border-radius: 10px;
         }
 
         button:hover {
             transform: scale(1.15);
             transition: transform 0.3s;
         }
-
+        
+        button:active{
+            transform: scale(0.90);
+            transition: transform 0.3s;
+        }
         .flexbox {
             display: flex;
             justify-content: center;
@@ -84,9 +90,9 @@ also if you have time can you add a achevments page where you can earn achivment
         }
         .settings{
             margin-left: -440px;
-            margin-right: 200px;
+            margin-right: 100px;
             margin-bottom: -430px;
-            width: 250px;
+            width: 380px;
             height: 80px;
             background-color: #fff;
             border: 2px solid #000000;
@@ -95,7 +101,6 @@ also if you have time can you add a achevments page where you can earn achivment
             align-items: left;
             justify-content: left;
             display: flex;
-            gap: 30px;
             padding: 20px;
         }
         @media (max-width: 1260px) {
@@ -107,10 +112,10 @@ also if you have time can you add a achevments page where you can earn achivment
             }
             .settings{
                 gap: 0px;
-                width: 170px;
+                width: 300px;
                 height: 80px;
                 margin-left: -140px;
-                margin-right: -250px;
+                margin-right: -380px;
                 margin-bottom: -600px;
                 padding-right: 70px;
                 text-align: right;}
@@ -179,6 +184,7 @@ also if you have time can you add a achevments page where you can earn achivment
         <div class = "settings">
           <h2>settings:</h2>
           <button id = "change_color" onclick="change_circle_color()">change circle color</button>
+          <button id = "change_backround_color" onclick="change_background_colors()">change background color</button>
         </div>
 
 
@@ -195,111 +201,147 @@ also if you have time can you add a achevments page where you can earn achivment
         </div>
     </div>
 </body>
-    <script>
-        let clickValue = 1;
-        let clickCount = 0;
-        let bad_rolls = 0;
-        let good_rolls = 0;
-        let color = 0;
-        document.getElementById("button_id").style.backgroundColor = "darkgrey";
-        document.getElementById("circle_button").style.backgroundColor = "red"
-        document.getElementById("circle_button").style.borderRadius = "100%"
-        document.getElementById("circle_button").style.paddingTop = "20px"
-        document.getElementById("circle_button").style.paddingBottom = "20px"
-        document.getElementById("circle_button").style.border = "3px solid black"
-        document.getElementById("bad_rolls_id").style.color = "red"
-        document.getElementById("good_rolls_id").style.color = "green"
-        document.getElementById("clickValueDisplay").style.marginLeft = "-300px"
-        document.getElementById("clickValueDisplay").style.marginTop = "-70px"
-        document.getElementById("change_color").style.borderRadius = "20px"
-        document.getElementById("change_color").style.backgroundColor = "orange"
-        document.getElementById("change_color").style.border = "2px solid black"
-        document.getElementById("change_color").style.width = "100px"
-        document.getElementById("change_color").style.height = "80px"
-        function change_circle_color(){
+
+<script>
+    let clickValue = 1;
+    let clickCount = 0;
+    let bad_rolls = 0;
+    let good_rolls = 0;
+    let color = 0;
+    let backdrop_color = 0;
+
+    document.getElementById("change_backround_color").style.backgroundColor = "orange";
+    document.getElementById("change_backround_color").style.width = "110px";
+    document.getElementById("change_backround_color").style.height = "80px";
+    document.getElementById("change_backround_color").style.marginLeft = "-60px";
+    document.getElementById("change_backround_color").style.borderRadius = "20px";
+    document.getElementById("button_id").style.backgroundColor = "darkgrey";
+    document.getElementById("circle_button").style.backgroundColor = "red";
+    document.getElementById("circle_button").style.borderRadius = "100%";
+    document.getElementById("circle_button").style.paddingTop = "20px";
+    document.getElementById("circle_button").style.paddingBottom = "20px";
+    document.getElementById("circle_button").style.border = "3px solid black";
+    document.getElementById("bad_rolls_id").style.color = "red";
+    document.getElementById("good_rolls_id").style.color = "green";
+    document.getElementById("clickValueDisplay").style.marginLeft = "-300px";
+    document.getElementById("clickValueDisplay").style.marginTop = "-70px";
+    document.getElementById("change_color").style.borderRadius = "20px";
+    document.getElementById("change_color").style.backgroundColor = "orange";
+    document.getElementById("change_color").style.border = "2px solid black";
+    document.getElementById("change_color").style.marginLeft = "20px";
+    document.getElementById("change_color").style.width = "100px";
+    document.getElementById("change_color").style.height = "80px";
+
+    function change_circle_color(){
         color = color + 1;
         const colors = ["red", "orange", "yellow", "green","lightgreen", "lime", "cyan", "skyblue", "blue", "navy","purple", "violet",
         "magenta","pink", "hotpink", "brown", "maroon", "gold", "silver", "gray", "black", "white", "coral", "salmon", "tomato",
         "crimson", "indigo", "turquoise", "teal", "aquamarine", "olive", "darkgreen", "forestgreen", "lightblue", "deepskyblue",
         "royalblue", "darkblue", "plum", "orchid", "lavender", "beige", "khaki", "chocolate", "tan", "wheat", "ivory", "mintcream",
         "peachpuff", "seagreen", "slateblue"]; 
-        if (color < 49){
-        document.getElementById("change_color").style.backgroundColor = colors[color + 1]
-        document.getElementById("circle_button").style.backgroundColor = colors[color]
+
+        if (color < colors.length - 1){
+            document.getElementById("change_color").style.backgroundColor = colors[color + 1];
+            document.getElementById("circle_button").style.backgroundColor = colors[color];
         }
         else{
-            document.getElementById("change_color").style.backgroundColor = "red"
-            document.getElementById("circle_button").style.backgroundColor = "slateblue"
-            color = -1
+            document.getElementById("change_color").style.backgroundColor = "red";
+            document.getElementById("circle_button").style.backgroundColor = "slateblue";
+            color = -1;
         }
-        }    
-        function incrementClickCount(amount) {
-            clickCount += amount;
+    }
+
+    function incrementClickCount(amount) {
+        clickCount += amount;
+
+        document.getElementById("clickCount").innerText =
+            "Score: " + clickCount;
+
+        if (clickCount >= 10){
+            document.getElementById("button_id").style.backgroundColor = "white";
+        }
+        else{
+            document.getElementById("button_id").style.backgroundColor = "darkgrey";
+        }
+    }
+
+    function buyClick() {
+        if (clickCount >= 10) {
+            clickCount -= 10;
+            clickValue += 1;
 
             document.getElementById("clickCount").innerText =
                 "Score: " + clickCount;
-            if (clickCount >= 10){
-                document.getElementById("button_id").style.backgroundColor = "white";
-            }
-            else{
-                document.getElementById("button_id").style.backgroundColor = "darkgrey";
-            }
+
+            document.getElementById("clickValueDisplay").innerText =
+                "Clicks per click: " + clickValue;
+        } else {
+            alert("Not enough points to buy a click!");
         }
 
-        function buyClick() {
-            if (clickCount >= 10) {
-                clickCount -= 10;
-                clickValue += 1;
-
-                document.getElementById("clickCount").innerText =
-                    "Score: " + clickCount;
-
-                document.getElementById("clickValueDisplay").innerText =
-                    "Clicks per click: " + clickValue;
-            } else {
-                alert("Not enough points to buy a click!");
-            }
-            if (clickCount >= 10){
-                document.getElementById("button_id").style.backgroundColor = "white";
-            }
-            else{
-                document.getElementById("button_id").style.backgroundColor = "darkgrey";
-            }
+        if (clickCount >= 10){
+            document.getElementById("button_id").style.backgroundColor = "white";
         }
-    function random_num() {
-     let num = Math.floor(Math.random() * clickCount);
-     let sub_or_add = Math.floor(Math.random() * 3) + 1;
-     if (clickCount >= 2){
-     if (sub_or_add >= 2) {
-        clickCount = clickCount + num;
-        good_rolls = good_rolls+1
-        document.getElementById("fortune_id").style.backgroundColor = "green"
-        document.getElementById("good_rolls_id").innerText = "good rolls: " + good_rolls 
-     } else {
-        clickCount = clickCount - num;
-        bad_rolls = bad_rolls+1
-        document.getElementById("fortune_id").style.backgroundColor = "red"
-        document.getElementById("bad_rolls_id").innerText = "bad rolls: " + bad_rolls
-     }
-
-     document.getElementById("clickCount").innerText =
-        "Score: " + clickCount;
-   }
-   else{
-    good_rolls = good_rolls+1
-    document.getElementById("good_rolls_id").innerText = "good rolls: " + good_rolls 
-    clickCount+=1
-    document.getElementById("clickCount").innerText =
-    "Score: " + clickCount;
-    document.getElementById("fortune_id").style.backgroundColor = "green"
-   }
-    if (clickCount >= 10){
-     document.getElementById("button_id").style.backgroundColor = "white";
+        else{
+            document.getElementById("button_id").style.backgroundColor = "darkgrey";
+        }
     }
-    else{
-    document.getElementById("button_id").style.backgroundColor = "darkgrey";
-    }    
-   }
 
-    </script>
+    function random_num() {
+        let num = Math.floor(Math.random() * clickCount);
+        let sub_or_add = Math.floor(Math.random() * 3) + 1;
+
+        if (clickCount >= 2){
+            if (sub_or_add >= 2) {
+                clickCount = clickCount + num;
+                good_rolls = good_rolls+1;
+                document.getElementById("fortune_id").style.backgroundColor = "green";
+                document.getElementById("good_rolls_id").innerText = "good rolls: " + good_rolls;
+            } else {
+                clickCount = clickCount - num;
+                bad_rolls = bad_rolls+1;
+                document.getElementById("fortune_id").style.backgroundColor = "red";
+                document.getElementById("bad_rolls_id").innerText = "bad rolls: " + bad_rolls;
+            }
+
+            document.getElementById("clickCount").innerText =
+                "Score: " + clickCount;
+        }
+        else{
+            good_rolls = good_rolls+1;
+            document.getElementById("good_rolls_id").innerText = "good rolls: " + good_rolls;
+            clickCount+=1;
+            document.getElementById("clickCount").innerText =
+                "Score: " + clickCount;
+            document.getElementById("fortune_id").style.backgroundColor = "green";
+        }
+
+        if (clickCount >= 10){
+            document.getElementById("button_id").style.backgroundColor = "white";
+        }
+        else{
+            document.getElementById("button_id").style.backgroundColor = "darkgrey";
+        }
+    }
+
+    function change_background_colors(){
+        backdrop_color = backdrop_color + 1;
+        const color = ["blue", "orange", "yellow", "green","lightgreen", "lime", "cyan", "skyblue", "red", "navy","purple", "violet",
+        "magenta","pink", "hotpink", "brown", "maroon", "gold", "silver", "gray", "black", "white", "coral", "salmon", "tomato",
+        "crimson", "indigo", "turquoise", "teal", "aquamarine", "olive", "darkgreen", "forestgreen", "lightblue", "deepskyblue",
+        "royalblue", "darkblue", "plum", "orchid", "lavender", "beige", "khaki", "chocolate", "tan", "wheat", "ivory", "mintcream",
+        "peachpuff", "seagreen", "slateblue"]; 
+
+        if (backdrop_color < color.length - 1){
+            document.body.style.backgroundColor = color[backdrop_color];
+            document.getElementById("change_backround_color").style.backgroundColor = color[backdrop_color + 1];
+        }
+        else{
+            document.body.style.backgroundColor = "blue";
+            document.getElementById("change_backround_color").style.backgroundColor = "slateblue";
+            backdrop_color = -1;
+        }
+    }
+</script>
+
 </html>
